@@ -87,7 +87,27 @@
         </svg>
       </div>
       <p class="quote" data-config="treeQuote"></p>
-      <button class="primary" data-next="roses">Continue <span>→</span></button>
+      <button class="primary" data-next="giftbox">Continue <span>→</span></button>
+    </section>
+
+    <section class="scene" id="giftbox" aria-labelledby="giftBoxTitle">
+      <p class="eyebrow">A little surprise, wrapped with love</p>
+      <h2 id="giftBoxTitle">A special gift for Madhu 👑</h2>
+      <p class="muted">There's something waiting inside. Tap the box to open it.</p>
+      <button class="gift-box" id="openGiftBox" type="button" aria-label="Open the gift box" aria-expanded="false">
+        <span class="gift-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="gift-sparkle sparkle-two" aria-hidden="true">✧</span>
+        <span class="gift-lid">
+          <span class="gift-bow" aria-hidden="true"><i></i><b></b></span>
+          <span class="gift-ribbon lid-ribbon" aria-hidden="true"></span>
+        </span>
+        <span class="gift-base">
+          <span class="gift-ribbon" aria-hidden="true"></span>
+          <span class="gift-heart" aria-hidden="true">♥</span>
+        </span>
+      </button>
+      <p class="gift-hint muted" id="giftBoxHint">Made especially for you, Madhu 👑</p>
+      <button class="primary hidden" id="afterGiftBox" data-next="roses">See what's inside <span>→</span></button>
     </section>
 
     <section class="scene" id="roses" aria-labelledby="rosesTitle">
