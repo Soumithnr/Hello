@@ -88,51 +88,51 @@ if (!config) {
     afterGiftBox.classList.remove("hidden");
   });
 
-  // Create heart-shaped tree blossoms
+  // Build a dense canopy of tiny hearts, matching the reference screenshot.
   const svgNS = "http://www.w3.org/2000/svg";
   const blossoms = document.getElementById("blossoms");
+  const heartColors = ["#f5a6c4", "#ed78a5", "#d94f87", "#ffbfd2", "#f6c1a8", "#f4d17c", "#ffe6a6", "#c978a5"];
 
-  for (let i = 0; i < 75; i++) {
-    const angle = i * 2.399;
-    const radius = 35 + Math.sqrt(i) * 15;
+  // Scatter hundreds of small hearts inside a mathematical heart silhouette.
+  let placedHearts = 0;
+  let attempts = 0;
+  while (placedHearts < 285 && attempts < 5000) {
+    attempts++;
+    const x = 210 + (Math.random() * 2 - 1) * 116;
+    const y = 145 + (Math.random() * 2 - 1) * 102;
+    const nx = (x - 210) / 105;
+    const ny = -(y - 145) / 92;
+    const shape = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * ny * ny * ny;
+    if (shape > 0 || y < 43 || y > 247) continue;
 
-    const x = 210 + Math.cos(angle) * radius * 0.95;
-    const y = 145 + Math.sin(angle) * radius * 0.65;
-
-    if (y < 45 || y > 240) continue;
-
-    const flower = document.createElementNS(svgNS, "circle");
-
-    flower.setAttribute("cx", x);
-    flower.setAttribute("cy", y);
-    flower.setAttribute("r", 4 + Math.random() * 5);
-    flower.setAttribute("fill", ["#e99bb0", "#f5bfd0", "#d77d9a", "#fff0f3"][i % 4]);
-    flower.style.animationDelay = `${Math.random() * 2}s`;
-
-    blossoms.appendChild(flower);
-  }
-
-  // Add little love symbols throughout the tree canopy, appearing one by one.
-  const treeHeartPositions = [
-    [145, 91], [181, 73], [220, 78], [258, 91], [291, 119],
-    [278, 154], [247, 181], [211, 198], [174, 185], [139, 160],
-    [119, 127], [164, 126], [205, 111], [247, 132], [185, 154],
-    [225, 164], [154, 145], [270, 178], [196, 88], [300, 145]
-  ];
-
-  treeHeartPositions.forEach(([x, y], index) => {
     const heart = document.createElementNS(svgNS, "text");
-    heart.setAttribute("x", x);
-    heart.setAttribute("y", y);
+    heart.setAttribute("x", x.toFixed(1));
+    heart.setAttribute("y", y.toFixed(1));
     heart.setAttribute("text-anchor", "middle");
     heart.setAttribute("dominant-baseline", "central");
     heart.setAttribute("class", "tree-love-symbol");
     heart.textContent = "♥";
-    heart.style.fontSize = `${12 + (index % 4) * 2}px`;
-    heart.style.fill = ["#e65f8b", "#f28aaa", "#bd647d", "#ffb5ca"][index % 4];
-    heart.style.animationDelay = `${index * 0.16}s`;
+    heart.style.fontSize = `${7 + Math.random() * 9}px`;
+    heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.animationDelay = `${Math.random() * 3.5}s`;
+    heart.style.animationDuration = `${2.8 + Math.random() * 2.8}s`;
     blossoms.appendChild(heart);
-  });
+    placedHearts++;
+  }
+
+  // A few tiny hearts drift around the canopy, like the reference.
+  for (let i = 0; i < 14; i++) {
+    const heart = document.createElementNS(svgNS, "text");
+    heart.setAttribute("x", 45 + Math.random() * 330);
+    heart.setAttribute("y", 55 + Math.random() * 190);
+    heart.setAttribute("text-anchor", "middle");
+    heart.setAttribute("class", "tree-floating-heart");
+    heart.textContent = "♥";
+    heart.style.fontSize = `${7 + Math.random() * 7}px`;
+    heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.animationDelay = `${Math.random() * 4}s`;
+    blossoms.appendChild(heart);
+  }
 
   // Create a continuous rain of romantic red and pink roses
   const roseField = document.getElementById("roseField");
