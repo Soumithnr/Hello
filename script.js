@@ -112,7 +112,7 @@ if (!config) {
     heart.setAttribute("dominant-baseline", "central");
     heart.setAttribute("class", "tree-love-symbol");
     heart.textContent = "♥";
-    heart.style.fontSize = `${9 + Math.random() * 10}px`;
+    heart.style.fontSize = `${12 + Math.random() * 12}px`;
     heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
     heart.style.animationDelay = `${Math.random() * 3.5}s`;
     heart.style.animationDuration = `${2.8 + Math.random() * 2.8}s`;
@@ -128,7 +128,7 @@ if (!config) {
     heart.setAttribute("text-anchor", "middle");
     heart.setAttribute("class", "tree-floating-heart");
     heart.textContent = "♥";
-    heart.style.fontSize = `${9 + Math.random() * 8}px`;
+    heart.style.fontSize = `${11 + Math.random() * 10}px`;
     heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
     heart.style.animationDelay = `${Math.random() * 4}s`;
     blossoms.appendChild(heart);
