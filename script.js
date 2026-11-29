@@ -48,8 +48,44 @@ if (!config) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Background song: begin on the visitor's first deliberate interaction,
+  // because browsers block reliable autoplay before a user gesture.
+  const backgroundMusic = document.getElementById("backgroundMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  let musicStarted = false;
+
+  function updateMusicButton(isPlaying) {
+    if (!musicToggle) return;
+    musicToggle.innerHTML = isPlaying ? "♫ <span>Music on</span>" : "♫ <span>Play music</span>";
+    musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  }
+
+  async function startBackgroundMusic() {
+    if (!backgroundMusic) return;
+    backgroundMusic.volume = 0.42;
+    try {
+      await backgroundMusic.play();
+      musicStarted = true;
+      updateMusicButton(true);
+    } catch (error) {
+      updateMusicButton(false);
+      console.warn("Background music could not start. The visitor can tap the music control to try again.", error);
+    }
+  }
+
+  musicToggle?.addEventListener("click", async () => {
+    if (backgroundMusic.paused) {
+      await startBackgroundMusic();
+    } else {
+      backgroundMusic.pause();
+      updateMusicButton(false);
+    }
+  });
+
   document.querySelectorAll("[data-next]").forEach(button => {
     button.addEventListener("click", () => {
+      if (button.dataset.next === "tree" && !musicStarted) startBackgroundMusic();
       showScene(button.dataset.next);
     });
   });
