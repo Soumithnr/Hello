@@ -44,13 +44,17 @@ window.SURPRISE_CONFIG = {
 
   letterEyebrow: "A few words from my heart",
   letterTitle: "A letter for you",
-  letterGreeting: "Dear {receiver},",
+  letterGreeting: "My Dear Madhu ❤️,",
   letterParagraphs: [
-    "I hope this little surprise brings a smile to your face. Some people have a way of making life brighter simply by being themselves. You are one of those people.",
-    "Thank you for the laughter, the memories, and all the little moments that mean more than words can say. I hope the days ahead bring you everything beautiful that you deserve."
+    "I know I made a terrible mistake, and I genuinely regret what happened that morning. I keep thinking about that moment and wondering why I didn't think twice before making that decision.",
+    "Please believe me, Madhu, leaving you alone at the bus stand was never my intention. I acted without thinking about your feelings, and I failed to understand how much that moment would hurt you. I should have taken you along with me. You deserved that consideration, care and respect from me.",
+    "I know that my actions have broken your trust, and I cannot expect everything to become normal just by saying sorry. But please understand that hurting you was never in my heart. It was a thoughtless decision, not a reflection of how much you mean to me.",
+    "You are such an important part of my life. Your presence gives me strength, happiness and confidence. I don't want one careless decision of mine to destroy the beautiful bond we have built together.",
+    "I'm not asking you to forget everything immediately. I'm only asking you to forgive me when your heart is ready. Give me a chance to correct my mistake and prove through my actions that I have understood where I went wrong.",
+    "I'm truly, deeply sorry, Madhu. I wish I could go back to that morning and make a different decision. Please forgive me. ❤️"
   ],
-  letterClosing: "With lots of love,",
-  letterSignature: "{sender} ♥",
+  letterClosing: "With all my heart.",
+  letterSignature: "❤️",
 
   envelopeEyebrow: "A message sealed with love",
   envelopeTitle: "Open your little note",
