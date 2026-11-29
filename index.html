@@ -179,19 +179,7 @@
       <p class="muted">Drag the pieces into the right places to reveal the picture.</p>
       <div class="puzzle-board" id="puzzleBoard" aria-label="A shuffled nine-piece photo puzzle"></div>
       <p class="puzzle-status" id="puzzleStatus" aria-live="polite">A little patience, and our picture will come together.</p>
-      <button class="primary hidden" id="afterPuzzle" data-next="voice">You did it! Continue <span>→</span></button>
-    </section>
-
-    <section class="scene" id="voice" aria-labelledby="voiceTitle">
-      <p class="eyebrow" data-config="voiceEyebrow"></p>
-      <h2 id="voiceTitle" data-config="voiceTitle"></h2>
-      <div class="audio-card">
-        <div class="audio-icon" aria-hidden="true">♫</div>
-        <p data-config="voiceLabel"></p>
-        <audio id="voiceNote" controls preload="none"></audio>
-        <small>Add your recording at <code>assets/voice/voice-note.mp3</code>.</small>
-      </div>
-      <button class="primary" data-next="final">One last surprise <span>→</span></button>
+      <button class="primary hidden" id="afterPuzzle" data-next="final">You did it! Continue <span>→</span></button>
     </section>
 
     <section class="scene final" id="final" aria-labelledby="finalTitle">
