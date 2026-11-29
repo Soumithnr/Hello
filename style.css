@@ -459,9 +459,9 @@ footer {
 @keyframes arrowLaunch {
   0% { opacity: 0; transform: translate(78px,220px) rotate(-22deg) scale(.78); }
   12% { opacity: 1; }
-  72% { opacity: 1; transform: translate(235px,151px) rotate(-22deg) scale(1.02); }
-  88% { opacity: 1; transform: translate(267px,137px) rotate(-22deg) scale(1.08); }
-  100% { opacity: 0; transform: translate(288px,128px) rotate(-22deg) scale(.88); }
+  72% { opacity: 1; transform: translate(225px,164px) rotate(-22deg) scale(1.02); }
+  88% { opacity: 1; transform: translate(245px,158px) rotate(-22deg) scale(1.08); }
+  100% { opacity: 0; transform: translate(260px,160px) rotate(-22deg) scale(.88); }
 }
 @keyframes heartImpact {
   0% { transform: scale(1); }
