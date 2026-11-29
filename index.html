@@ -1,61 +1,114 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fbe8ec"><title>A Little Surprise for You</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbe8ec">
+  <meta name="description" content="A little surprise made with love.">
+  <title>A Little Surprise for You</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topbar"><span>✦ A LITTLE SURPRISE ✦</span><span class="top-script">Made with love</span></div>
+  <div class="topbar">
+    <span>✦ A LITTLE SURPRISE ✦</span>
+    <span class="top-script">Made with love</span>
+  </div>
+
   <main id="app">
-    <section class="scene active" id="welcome">
-      <div class="glow-heart">♥</div><p class="eyebrow">A little something for someone special</p>
-      <h1>Ready for a<br><em>surprise?</em></h1><p class="muted">I made this just for you.</p>
+    <section class="scene active" id="welcome" aria-labelledby="welcomeTitle">
+      <div class="glow-heart" aria-hidden="true">♥</div>
+      <p class="eyebrow" data-config="welcomeEyebrow"></p>
+      <h1 id="welcomeTitle">
+        <span data-config="welcomeTitleLine1"></span><br>
+        <em data-config="welcomeTitleLine2"></em>
+      </h1>
+      <p class="muted" data-config="welcomeMessage"></p>
       <button class="primary" data-next="tree">Open your surprise <span>→</span></button>
     </section>
-    <section class="scene" id="tree">
-      <p class="eyebrow">A wish that keeps growing</p><h2>For someone who makes life bloom</h2>
-      <div class="tree-wrap"><svg viewBox="0 0 420 360" role="img" aria-label="A heart-shaped flowering tree">
-        <path d="M210 325 C205 270 220 230 205 185 C190 150 170 145 145 115 M207 230 C245 200 258 168 275 130 M206 270 C170 235 140 225 112 195 M212 210 C240 185 290 180 315 150" fill="none" stroke="#80543e" stroke-width="10" stroke-linecap="round"/>
-        <g id="blossoms"></g></svg></div>
-      <p class="quote">“Some people make ordinary days feel magical.”</p><button class="primary" data-next="roses">Continue <span>→</span></button>
+
+    <section class="scene" id="tree" aria-labelledby="treeTitle">
+      <p class="eyebrow" data-config="treeEyebrow"></p>
+      <h2 id="treeTitle" data-config="treeTitle"></h2>
+      <div class="tree-wrap">
+        <svg viewBox="0 0 420 360" role="img" aria-label="A heart-shaped flowering tree">
+          <path d="M210 325 C205 270 220 230 205 185 C190 150 170 145 145 115 M207 230 C245 200 258 168 275 130 M206 270 C170 235 140 225 112 195 M212 210 C240 185 290 180 315 150"
+            fill="none" stroke="#80543e" stroke-width="10" stroke-linecap="round"/>
+          <g id="blossoms"></g>
+        </svg>
+      </div>
+      <p class="quote" data-config="treeQuote"></p>
+      <button class="primary" data-next="roses">Continue <span>→</span></button>
     </section>
-    <section class="scene" id="roses">
-      <p class="eyebrow">A shower of wishes</p><h2>Sending you a thousand roses</h2><div class="rose-field" id="roseField"></div>
-      <p class="quote">Each rose is a little reminder that you are special.</p><button class="primary" data-next="gallery">See our memories <span>→</span></button>
+
+    <section class="scene" id="roses" aria-labelledby="rosesTitle">
+      <p class="eyebrow" data-config="rosesEyebrow"></p>
+      <h2 id="rosesTitle" data-config="rosesTitle"></h2>
+      <div class="rose-field" id="roseField" aria-hidden="true"></div>
+      <p class="quote" data-config="rosesQuote"></p>
+      <button class="primary" data-next="gallery">See our memories <span>→</span></button>
     </section>
-    <section class="scene" id="gallery">
-      <p class="eyebrow">Little moments, big memories</p><h2>Our favourite snapshots</h2>
-      <p class="muted">Replace these sample cards with your own photos.</p>
-      <div class="gallery" id="galleryGrid">
-        <figure><div class="photo-placeholder">Your photo 1</div><figcaption>One of my favourite moments</figcaption></figure>
-        <figure><div class="photo-placeholder">Your photo 2</div><figcaption>A day to remember</figcaption></figure>
-        <figure><div class="photo-placeholder">Your photo 3</div><figcaption>Always worth a smile</figcaption></figure>
-        <figure><div class="photo-placeholder">Your photo 4</div><figcaption>More memories to come</figcaption></figure>
-      </div><button class="primary" data-next="letter">There's a note for you <span>→</span></button>
+
+    <section class="scene" id="gallery" aria-labelledby="galleryTitle">
+      <p class="eyebrow" data-config="galleryEyebrow"></p>
+      <h2 id="galleryTitle" data-config="galleryTitle"></h2>
+      <p class="muted" data-config="gallerySubtitle"></p>
+      <div class="gallery" id="galleryGrid" aria-live="polite"></div>
+      <button class="primary" data-next="letter">There's a note for you <span>→</span></button>
     </section>
-    <section class="scene" id="letter">
-      <p class="eyebrow">A few words from my heart</p><h2>A letter for you</h2>
-      <article class="letter"><p>Dear you,</p><p>I hope this little surprise brings a smile to your face. Some people have a way of making life brighter simply by being themselves. You are one of those people.</p><p>Thank you for the laughter, the memories, and all the little moments that mean more than words can say. I hope the days ahead bring you everything beautiful that you deserve.</p><p>With lots of love,<br><strong>Your person ♥</strong></p></article>
+
+    <section class="scene" id="letter" aria-labelledby="letterTitle">
+      <p class="eyebrow" data-config="letterEyebrow"></p>
+      <h2 id="letterTitle" data-config="letterTitle"></h2>
+      <article class="letter" id="letterContent"></article>
       <button class="primary" data-next="envelope">One more thing… <span>→</span></button>
     </section>
-    <section class="scene" id="envelope">
-      <p class="eyebrow">A message sealed with love</p><h2>Open your little note</h2>
-      <button class="envelope" id="openEnvelope" aria-label="Open envelope"><span class="seal">♥</span></button>
-      <p class="muted" id="envelopeHint">Tap the envelope</p><button class="primary hidden" id="afterEnvelope" data-next="door">Continue <span>→</span></button>
+
+    <section class="scene" id="envelope" aria-labelledby="envelopeTitle">
+      <p class="eyebrow" data-config="envelopeEyebrow"></p>
+      <h2 id="envelopeTitle" data-config="envelopeTitle"></h2>
+      <button class="envelope" id="openEnvelope" aria-label="Open envelope">
+        <span class="seal">♥</span>
+      </button>
+      <p class="muted" id="envelopeHint">Tap the envelope</p>
+      <button class="primary hidden" id="afterEnvelope" data-next="door">Continue <span>→</span></button>
     </section>
-    <section class="scene" id="door">
-      <p class="eyebrow">Behind this door is another surprise</p><h2>Shall we?</h2>
-      <div class="door-wrap"><button class="door" id="doorButton"><span>♥</span><small>Knock knock</small></button></div>
-      <p class="muted" id="doorHint">Tap to open the door</p><button class="primary hidden" id="afterDoor" data-next="voice">Almost there <span>→</span></button>
+
+    <section class="scene" id="door" aria-labelledby="doorTitle">
+      <p class="eyebrow" data-config="doorEyebrow"></p>
+      <h2 id="doorTitle" data-config="doorTitle"></h2>
+      <div class="door-wrap">
+        <button class="door" id="doorButton">
+          <span>♥</span><small>Knock knock</small>
+        </button>
+      </div>
+      <p class="muted" id="doorHint">Tap to open the door</p>
+      <button class="primary hidden" id="afterDoor" data-next="voice">Almost there <span>→</span></button>
     </section>
-    <section class="scene" id="voice">
-      <p class="eyebrow">A voice note, just for you</p><h2>Listen whenever you like</h2>
-      <div class="audio-card"><div class="audio-icon">♫</div><p>My little voice message</p><audio id="voiceNote" controls></audio><small>Add your own audio file as <code>assets/voice-note.mp3</code>.</small></div>
+
+    <section class="scene" id="voice" aria-labelledby="voiceTitle">
+      <p class="eyebrow" data-config="voiceEyebrow"></p>
+      <h2 id="voiceTitle" data-config="voiceTitle"></h2>
+      <div class="audio-card">
+        <div class="audio-icon" aria-hidden="true">♫</div>
+        <p data-config="voiceLabel"></p>
+        <audio id="voiceNote" controls preload="none"></audio>
+        <small>Add your recording at <code>assets/voice/voice-note.mp3</code>.</small>
+      </div>
       <button class="primary" data-next="final">One last surprise <span>→</span></button>
     </section>
-    <section class="scene final" id="final"><div class="final-heart">♥</div><p class="eyebrow">Always remember</p><h1><em>You are loved.</em></h1><p class="quote">Here's to more laughter, more memories, and many more beautiful days.</p><button class="outline" id="restart">Watch it again ↺</button></section>
+
+    <section class="scene final" id="final" aria-labelledby="finalTitle">
+      <div class="final-heart" aria-hidden="true">♥</div>
+      <p class="eyebrow" data-config="finalEyebrow"></p>
+      <h1 id="finalTitle"><em data-config="finalTitle"></em></h1>
+      <p class="quote" data-config="finalMessage"></p>
+      <button class="outline" id="restart">Watch it again ↺</button>
+    </section>
   </main>
-  <footer>Made with ♡ · A surprise from the heart</footer>
+
+  <footer data-config="footerText"></footer>
+
+  <script src="config.js"></script>
   <script src="script.js"></script>
-</body></html>
+</body>
+</html>
