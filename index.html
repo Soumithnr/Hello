@@ -153,11 +153,22 @@
       <p class="eyebrow" data-config="doorEyebrow"></p>
       <h2 id="doorTitle" data-config="doorTitle"></h2>
       <div class="door-wrap">
-        <button class="door" id="doorButton">
+        <button class="door" id="doorButton" type="button" aria-label="Open the door">
           <span>♥</span><small>Knock knock</small>
         </button>
       </div>
       <p class="muted" id="doorHint">Tap to open the door</p>
+
+      <div class="photo-reveal hidden" id="photoReveal">
+        <p class="photo-reveal-title">A picture I want you to uncover ♥</p>
+        <div class="scratch-card" id="scratchCard">
+          <img src="assets/photos/main.jpg" alt="A special photo" draggable="false">
+          <canvas id="scratchCanvas" aria-label="Rub the silver covering to reveal the photo"></canvas>
+          <span class="scratch-instruction" id="scratchInstruction">Rub here to reveal ♥</span>
+        </div>
+        <p class="scratch-hint" id="scratchHint">Use your finger or mouse to gently scratch away the cover.</p>
+      </div>
+
       <button class="primary hidden" id="afterDoor" data-next="voice">Almost there <span>→</span></button>
     </section>
 
