@@ -310,17 +310,115 @@ if (!config) {
     afterEnvelope.classList.remove("hidden");
   });
 
-  // Door opening
+  // Door opening and interactive scratch-to-reveal photo.
   const door = document.getElementById("doorButton");
+  const photoReveal = document.getElementById("photoReveal");
+  const scratchCard = document.getElementById("scratchCard");
+  const scratchCanvas = document.getElementById("scratchCanvas");
+  const scratchHint = document.getElementById("scratchHint");
+  const scratchInstruction = document.getElementById("scratchInstruction");
+  const afterDoor = document.getElementById("afterDoor");
+
+  let scratchReady = false;
+  let scratchFinished = false;
+  let scratchContext;
+  let scratchWidth = 0;
+  let scratchHeight = 0;
+
+  function paintScratchCover() {
+    if (!scratchCanvas || !scratchCard) return;
+    const rect = scratchCard.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchWidth = rect.width;
+    scratchHeight = rect.height;
+    scratchCanvas.width = Math.round(rect.width * dpr);
+    scratchCanvas.height = Math.round(rect.height * dpr);
+    scratchCanvas.style.width = rect.width + "px";
+    scratchCanvas.style.height = rect.height + "px";
+
+    scratchContext = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    scratchContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cover = scratchContext.createLinearGradient(0, 0, rect.width, rect.height);
+    cover.addColorStop(0, "#fff4fb");
+    cover.addColorStop(.22, "#d7d1df");
+    cover.addColorStop(.48, "#f8f2fa");
+    cover.addColorStop(.72, "#c9c3d3");
+    cover.addColorStop(1, "#fff7fc");
+    scratchContext.globalCompositeOperation = "source-over";
+    scratchContext.fillStyle = cover;
+    scratchContext.fillRect(0, 0, rect.width, rect.height);
+
+    // Fine metallic flecks make the cover look like a real scratch card.
+    for (let i = 0; i < 420; i++) {
+      const x = Math.random() * rect.width;
+      const y = Math.random() * rect.height;
+      scratchContext.fillStyle = i % 2 ? "rgba(255,255,255,.34)" : "rgba(111,91,125,.10)";
+      scratchContext.fillRect(x, y, 1.2, 1.2);
+    }
+    scratchContext.globalCompositeOperation = "destination-out";
+    scratchReady = true;
+  }
+
+  function scratchAt(event) {
+    if (!scratchReady || scratchFinished || !event.isPrimary) return;
+    const rect = scratchCanvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    scratchContext.globalCompositeOperation = "destination-out";
+    scratchContext.beginPath();
+    scratchContext.arc(x, y, Math.max(25, Math.min(38, rect.width * .075)), 0, Math.PI * 2);
+    scratchContext.fill();
+  }
+
+  function checkScratchProgress() {
+    if (!scratchReady || scratchFinished) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+    let cleared = 0;
+    let sampled = 0;
+    const step = 28;
+    for (let y = 3; y < scratchCanvas.height; y += step) {
+      for (let x = 3; x < scratchCanvas.width; x += step) {
+        if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 80) cleared++;
+        sampled++;
+      }
+    }
+    if (cleared / sampled >= .48) {
+      scratchFinished = true;
+      scratchCanvas.classList.add("revealed");
+      scratchInstruction.classList.add("hidden");
+      scratchHint.textContent = "You found it ♥";
+      afterDoor.classList.remove("hidden");
+    }
+  }
 
   door.addEventListener("click", () => {
+    if (door.classList.contains("open")) return;
     door.classList.add("open");
-
     document.getElementById("doorHint").textContent =
-      "Surprise! A little something special awaits ♥";
-
-    document.getElementById("afterDoor").classList.remove("hidden");
+      "A little memory is waiting behind the door…";
+    window.setTimeout(() => {
+      photoReveal.classList.remove("hidden");
+      window.setTimeout(paintScratchCover, 80);
+    }, 720);
   });
+
+  scratchCanvas.addEventListener("pointerdown", event => {
+    if (scratchFinished) return;
+    scratchCanvas.setPointerCapture(event.pointerId);
+    scratchAt(event);
+  });
+
+  scratchCanvas.addEventListener("pointermove", event => {
+    if (scratchFinished || !scratchCanvas.hasPointerCapture(event.pointerId)) return;
+    scratchAt(event);
+  });
+
+  scratchCanvas.addEventListener("pointerup", checkScratchProgress);
+  scratchCanvas.addEventListener("pointercancel", checkScratchProgress);
 
   // Voice note
   const audio = document.getElementById("voiceNote");
