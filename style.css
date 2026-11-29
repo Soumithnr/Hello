@@ -715,3 +715,50 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   #blossoms .tree-heart-3d { animation: none !important; opacity: .98; }
 }
+
+
+/* Tree-page reveal: branches grow first, then glossy heart-leaves bloom. */
+#treeArt .tree-branch {
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+}
+#treeArt.grow .tree-branch {
+  animation: treeBranchGrow 1.75s cubic-bezier(.22,.75,.25,1) forwards;
+}
+@keyframes treeBranchGrow {
+  to { stroke-dashoffset: 0; }
+}
+#treeArt #blossoms .tree-heart-3d {
+  opacity: 0;
+  animation: heartCanopyBloom .72s cubic-bezier(.18,.8,.25,1) var(--bloom-delay, 1.7s) forwards,
+             treeHeartShimmer 3.8s ease-in-out calc(var(--bloom-delay, 1.7s) + .72s) infinite;
+}
+@keyframes heartCanopyBloom {
+  0% { opacity: 0; }
+  55% { opacity: 1; }
+  78% { opacity: .82; }
+  100% { opacity: .97; }
+}
+#treeArt.grow #blossoms .falling-heart .tree-heart-art {
+  animation: fallingHeartLeaf var(--fall-duration, 3s) ease-in var(--fall-delay, 4.5s) forwards;
+}
+#treeArt.grow #blossoms .falling-heart {
+  animation: fallingHeartFade var(--fall-duration, 3s) ease-in var(--fall-delay, 4.5s) forwards;
+}
+@keyframes fallingHeartLeaf {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translate(8px, 38px) rotate(24deg) scale(.96); }
+  65% { transform: translate(-5px, 105px) rotate(75deg) scale(.88); }
+  100% { transform: translate(18px, 190px) rotate(130deg) scale(.72); }
+}
+@keyframes fallingHeartFade {
+  0%, 55% { opacity: .97; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #treeArt .tree-branch { stroke-dasharray: none; stroke-dashoffset: 0; }
+  #treeArt.grow .tree-branch { animation: none; }
+  #treeArt #blossoms .tree-heart-3d { opacity: .97; animation: none; }
+  #treeArt.grow #blossoms .falling-heart,
+  #treeArt.grow #blossoms .falling-heart .tree-heart-art { animation: none; }
+}
