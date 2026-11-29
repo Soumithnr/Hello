@@ -38,11 +38,14 @@ if (!config) {
 
   // Scene navigation
   const scenes = [...document.querySelectorAll(".scene")];
+  document.body.dataset.scene = document.querySelector(".scene.active")?.id || "welcome";
+
 
   function showScene(id) {
     scenes.forEach(scene => {
       scene.classList.toggle("active", scene.id === id);
     });
+    document.body.dataset.scene = id;
 
     if (id === "welcome") playOpeningAnimation();
     if (id === "tree") playTreeGrowthAnimation();
