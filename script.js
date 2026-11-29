@@ -88,39 +88,89 @@ if (!config) {
     afterGiftBox.classList.remove("hidden");
   });
 
-  // Build a dense canopy of tiny hearts, matching the reference screenshot.
+  // Build a full, dimensional heart-leaf canopy that follows every branch.
   const svgNS = "http://www.w3.org/2000/svg";
   const blossoms = document.getElementById("blossoms");
-  const heartColors = ["#f5a6c4", "#ed78a5", "#d94f87", "#ffbfd2", "#f6c1a8", "#f4d17c", "#ffe6a6", "#c978a5"];
 
-  // Scatter hundreds of small hearts inside a mathematical heart silhouette.
-  let placedHearts = 0;
-  let attempts = 0;
-  while (placedHearts < 285 && attempts < 5000) {
-    attempts++;
-    const x = 210 + (Math.random() * 2 - 1) * 116;
-    const y = 145 + (Math.random() * 2 - 1) * 102;
-    const nx = (x - 210) / 105;
-    const ny = -(y - 145) / 92;
-    const shape = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * ny * ny * ny;
-    if (shape > 0 || y < 43 || y > 247) continue;
+  const defs = document.createElementNS(svgNS, "defs");
+  defs.innerHTML = `
+    <linearGradient id="treeHeart3D" x1="18%" y1="8%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#fff4fa"/>
+      <stop offset="22%" stop-color="#ffb8d2"/>
+      <stop offset="58%" stop-color="#ec6598"/>
+      <stop offset="100%" stop-color="#a92f63"/>
+    </linearGradient>
+    <linearGradient id="treeHeartShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="treeHeartShadow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur"/>
+      <feOffset in="blur" dx="1.2" dy="2.2" result="offset"/>
+      <feComponentTransfer in="offset" result="shadow">
+        <feFuncA type="linear" slope=".32"/>
+      </feComponentTransfer>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  `;
+  blossoms.appendChild(defs);
 
-    const heart = document.createElementNS(svgNS, "text");
-    heart.setAttribute("x", x.toFixed(1));
-    heart.setAttribute("y", y.toFixed(1));
-    heart.setAttribute("text-anchor", "middle");
-    heart.setAttribute("dominant-baseline", "central");
-    heart.setAttribute("class", "tree-love-symbol");
-    heart.textContent = "♥";
-    heart.style.fontSize = `${16 + Math.random() * 12}px`;
-    heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
-    heart.style.animationDelay = `${Math.random() * 3.5}s`;
-    heart.style.animationDuration = `${2.8 + Math.random() * 2.8}s`;
-    blossoms.appendChild(heart);
-    placedHearts++;
+  // Overlapping canopy clusters cover the tips and lengths of all four branches.
+  const canopyZones = [
+    { x: 145, y: 112, rx: 58, ry: 48 },
+    { x: 274, y: 126, rx: 62, ry: 52 },
+    { x: 112, y: 190, rx: 48, ry: 45 },
+    { x: 315, y: 158, rx: 54, ry: 55 },
+    { x: 207, y: 145, rx: 76, ry: 66 },
+    { x: 165, y: 207, rx: 57, ry: 42 },
+    { x: 247, y: 202, rx: 61, ry: 43 },
+    { x: 208, y: 245, rx: 43, ry: 24 }
+  ];
+
+  function insideCanopy(x, y) {
+    return canopyZones.some(zone =>
+      ((x - zone.x) / zone.rx) ** 2 + ((y - zone.y) / zone.ry) ** 2 <= 1
+    );
   }
 
-  // Keep every heart within the canopy so they read as larger leaves of the tree.
+  let placedHearts = 0;
+  let attempts = 0;
+  while (placedHearts < 430 && attempts < 9000) {
+    attempts++;
+    const x = 210 + (Math.random() * 2 - 1) * 165;
+    const y = 160 + (Math.random() * 2 - 1) * 105;
+    if (!insideCanopy(x, y)) continue;
+
+    const size = 0.39 + Math.random() * 0.19;
+    const group = document.createElementNS(svgNS, "g");
+    group.setAttribute("class", "tree-heart-3d");
+    group.setAttribute("transform",
+      `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-28 + Math.random() * 56).toFixed(1)}) scale(${size.toFixed(2)})`);
+    group.style.animationDelay = `${Math.random() * 4}s`;
+    group.style.animationDuration = `${3.2 + Math.random() * 2.6}s`;
+
+    const heart = document.createElementNS(svgNS, "path");
+    heart.setAttribute("class", "tree-heart-face");
+    heart.setAttribute("d", "M0 17 C-5 12 -19 2 -19 -8 C-19 -20 -4 -23 0 -11 C4 -23 19 -20 19 -8 C19 2 5 12 0 17Z");
+    heart.setAttribute("fill", "url(#treeHeart3D)");
+    heart.setAttribute("filter", "url(#treeHeartShadow)");
+
+    const shine = document.createElementNS(svgNS, "path");
+    shine.setAttribute("class", "tree-heart-gloss");
+    shine.setAttribute("d", "M-13 -8 C-12 -17 -3 -18 -1 -11 C-5 -13 -9 -10 -10 -5Z");
+    shine.setAttribute("fill", "url(#treeHeartShine)");
+
+    const ridge = document.createElementNS(svgNS, "path");
+    ridge.setAttribute("d", "M0 -10 C1 -2 2 7 0 15");
+    ridge.setAttribute("fill", "none");
+    ridge.setAttribute("stroke", "#9f315e");
+    ridge.setAttribute("stroke-opacity", ".18");
+    ridge.setAttribute("stroke-width", "1.2");
+
+    group.append(heart, shine, ridge);
+    blossoms.appendChild(group);
+    placedHearts++;
+  }
 
   // Create a continuous rain of romantic red and pink roses
   const roseField = document.getElementById("roseField");
