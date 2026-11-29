@@ -112,7 +112,7 @@ if (!config) {
     heart.setAttribute("dominant-baseline", "central");
     heart.setAttribute("class", "tree-love-symbol");
     heart.textContent = "♥";
-    heart.style.fontSize = `${12 + Math.random() * 12}px`;
+    heart.style.fontSize = `${16 + Math.random() * 12}px`;
     heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
     heart.style.animationDelay = `${Math.random() * 3.5}s`;
     heart.style.animationDuration = `${2.8 + Math.random() * 2.8}s`;
@@ -120,19 +120,7 @@ if (!config) {
     placedHearts++;
   }
 
-  // A few tiny hearts drift around the canopy, like the reference.
-  for (let i = 0; i < 14; i++) {
-    const heart = document.createElementNS(svgNS, "text");
-    heart.setAttribute("x", 45 + Math.random() * 330);
-    heart.setAttribute("y", 55 + Math.random() * 190);
-    heart.setAttribute("text-anchor", "middle");
-    heart.setAttribute("class", "tree-floating-heart");
-    heart.textContent = "♥";
-    heart.style.fontSize = `${11 + Math.random() * 10}px`;
-    heart.style.fill = heartColors[Math.floor(Math.random() * heartColors.length)];
-    heart.style.animationDelay = `${Math.random() * 4}s`;
-    blossoms.appendChild(heart);
-  }
+  // Keep every heart within the canopy so they read as larger leaves of the tree.
 
   // Create a continuous rain of romantic red and pink roses
   const roseField = document.getElementById("roseField");
