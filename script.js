@@ -1,14 +1,15 @@
-// Opening arrow animation
+// Opening arrow animation: replay cleanly whenever the welcome scene is revisited.
 const arrowStage = document.getElementById("arrowHeartStage");
+let openingAnimationTimer;
 
 function playOpeningAnimation() {
+  if (!arrowStage) return;
+  window.clearTimeout(openingAnimationTimer);
   arrowStage.classList.remove("shoot");
-
-  void arrowStage.offsetWidth;
-
-  setTimeout(() => {
+  void arrowStage.getBoundingClientRect();
+  openingAnimationTimer = window.setTimeout(() => {
     arrowStage.classList.add("shoot");
-  }, 1000);
+  }, 450);
 }
 
 playOpeningAnimation();
@@ -43,6 +44,7 @@ if (!config) {
       scene.classList.toggle("active", scene.id === id);
     });
 
+    if (id === "welcome") playOpeningAnimation();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
