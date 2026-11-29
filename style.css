@@ -693,22 +693,32 @@ footer {
   .gift-box.open .gift-sparkle { animation-duration: .01ms; }
 }
 
-/* Little hearts bloom across the tree canopy, one after another. */
+/* Dense, colourful heart canopy inspired by the reference screenshot. */
 #blossoms .tree-love-symbol {
-  opacity: 0;
+  opacity: .92;
   font-family: Georgia, serif;
-  filter: drop-shadow(0 1px 3px rgba(190, 65, 105, .28));
+  font-weight: 700;
+  filter: drop-shadow(0 1px 2px rgba(190, 65, 105, .2));
   transform-box: fill-box;
   transform-origin: center;
-  animation: treeHeartBloom 3.2s ease-in-out infinite;
+  animation: tinyHeartTwinkle 3.8s ease-in-out infinite;
 }
-@keyframes treeHeartBloom {
-  0% { opacity: 0; transform: scale(.05) rotate(-18deg); }
-  18% { opacity: 1; transform: scale(1.35) rotate(8deg); }
-  30%, 72% { opacity: 1; transform: scale(1) rotate(0); }
-  86% { opacity: .9; transform: scale(1.12) rotate(-4deg); }
-  100% { opacity: 0; transform: scale(.05) rotate(12deg); }
+#blossoms .tree-floating-heart {
+  opacity: 0;
+  font-family: Georgia, serif;
+  filter: drop-shadow(0 1px 2px rgba(190, 65, 105, .2));
+  animation: tinyHeartDrift 5s ease-in-out infinite;
+}
+@keyframes tinyHeartTwinkle {
+  0%, 100% { opacity: .78; transform: scale(.88); }
+  50% { opacity: 1; transform: scale(1.13); }
+}
+@keyframes tinyHeartDrift {
+  0% { opacity: 0; transform: translate(0, 8px) scale(.7); }
+  20%, 75% { opacity: .85; }
+  100% { opacity: 0; transform: translate(12px, -22px) scale(1.12); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #blossoms .tree-love-symbol { animation: none !important; opacity: 1; transform: none; }
+  #blossoms .tree-love-symbol { animation: none !important; opacity: .95; }
+  #blossoms .tree-floating-heart { animation: none !important; opacity: .7; }
 }
