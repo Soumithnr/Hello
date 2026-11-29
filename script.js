@@ -238,9 +238,10 @@ if (!config) {
     const image = document.createElement("img");
     const caption = document.createElement("figcaption");
 
+    figure.className = photo.layout === "feature" ? "gallery-feature" : "gallery-memory";
     image.src = photo.src;
     image.alt = photo.alt || `Memory ${index + 1}`;
-    image.loading = "lazy";
+    image.loading = index < 2 ? "eager" : "lazy";
 
     image.onerror = () => {
       image.alt = "Photo not found: " + photo.src;
@@ -253,6 +254,23 @@ if (!config) {
     figure.appendChild(caption);
     gallery.appendChild(figure);
   });
+
+  // Add the uploaded video as a full-width memory with native playback controls.
+  if (config.galleryVideo?.src) {
+    const videoCard = document.createElement("figure");
+    videoCard.className = "gallery-video-card";
+    const video = document.createElement("video");
+    const caption = document.createElement("figcaption");
+    video.src = config.galleryVideo.src;
+    video.poster = config.galleryVideo.poster || "";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", config.galleryVideo.caption || "A video memory");
+    caption.textContent = config.galleryVideo.caption || "A little memory in motion ♥";
+    videoCard.append(video, caption);
+    gallery.appendChild(videoCard);
+  }
 
   // Personal letter
   const letter = document.getElementById("letterContent");
