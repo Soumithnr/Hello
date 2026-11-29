@@ -75,6 +75,19 @@ if (!config) {
     showScene("welcome");
   });
 
+  // Gift box opening
+  const giftBox = document.getElementById("openGiftBox");
+  const giftBoxHint = document.getElementById("giftBoxHint");
+  const afterGiftBox = document.getElementById("afterGiftBox");
+
+  giftBox.addEventListener("click", () => {
+    if (giftBox.classList.contains("open")) return;
+    giftBox.classList.add("open");
+    giftBox.setAttribute("aria-expanded", "true");
+    giftBoxHint.textContent = `A little surprise, just for ${config.receiverName || "you"} ♥`;
+    afterGiftBox.classList.remove("hidden");
+  });
+
   // Create heart-shaped tree blossoms
   const svgNS = "http://www.w3.org/2000/svg";
   const blossoms = document.getElementById("blossoms");
