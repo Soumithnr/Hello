@@ -112,16 +112,19 @@ if (!config) {
     blossoms.appendChild(flower);
   }
 
-  // Create rose shower
+  // Create a continuous rain of romantic red and pink roses
   const roseField = document.getElementById("roseField");
+  const roseSymbols = ["🌹", "🌹", "🌸", "🥀"];
 
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < 48; i++) {
     const rose = document.createElement("span");
 
     rose.className = "rose";
-    rose.textContent = i % 3 === 0 ? "🌹" : "🌸";
-    rose.style.animationDuration = `${4 + Math.random() * 5}s`;
-    rose.style.animationDelay = `${-Math.random() * 8}s`;
+    rose.textContent = roseSymbols[i % roseSymbols.length];
+    rose.style.left = `${Math.random() * 100}%`;
+    rose.style.animationDuration = `${5.5 + Math.random() * 5.5}s`;
+    rose.style.animationDelay = `${-Math.random() * 11}s`;
+    rose.style.fontSize = `${1.15 + Math.random() * 1.15}rem`;
 
     roseField.appendChild(rose);
   }
