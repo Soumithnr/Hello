@@ -929,3 +929,89 @@ body[data-scene="final"] {
   #gallery .gallery .gallery-memory img { aspect-ratio: 3 / 4; }
   #gallery .gallery-video-card video { aspect-ratio: 9 / 16; max-height: 470px; }
 }
+
+
+/* Door surprise: scratch away the shimmering cover to reveal the uploaded photo. */
+.photo-reveal {
+  width: min(100%, 490px);
+  margin: 26px auto 4px;
+  animation: photoRevealIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.photo-reveal-title {
+  margin: 0 0 13px;
+  color: #79556e;
+  font: 600 1.35rem 'Dancing Script', cursive;
+}
+.scratch-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+  border: 9px solid rgba(255,255,255,.92);
+  border-radius: 17px;
+  background: #eee5ed;
+  box-shadow: 0 16px 38px rgba(80,55,100,.2), 0 0 0 1px rgba(160,130,170,.2);
+  isolation: isolate;
+}
+.scratch-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f4edf3;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+#scratchCanvas.revealed {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+.scratch-instruction {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 85%;
+  padding: 12px 19px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 999px;
+  color: #75566f;
+  background: rgba(255,250,255,.72);
+  box-shadow: 0 5px 20px rgba(76,52,82,.12);
+  font: 600 1.1rem 'Dancing Script', cursive;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 1px 0 white;
+}
+.scratch-hint {
+  margin: 12px 0 0;
+  color: #806b88;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+@keyframes photoRevealIn {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 620px) {
+  .photo-reveal { width: min(100%, 420px); }
+  .scratch-card { aspect-ratio: 3 / 4; border-width: 7px; }
+  .scratch-instruction { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-reveal { animation: none; }
+  #scratchCanvas.revealed { transition: none; }
+}
