@@ -1154,3 +1154,20 @@ body[data-scene="final"] {
 @media (prefers-reduced-motion: reduce) {
   .door, .photo-reveal, .puzzle-tile { transition: none; animation: none; }
 }
+
+.scratch-fallback {
+  display: inline-block;
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(160,105,145,.38);
+  border-radius: 999px;
+  color: #80536f;
+  background: rgba(255,255,255,.62);
+  font: 600 .9rem inherit;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.scratch-fallback:hover {
+  background: rgba(255,255,255,.9);
+  transform: translateY(-1px);
+}
