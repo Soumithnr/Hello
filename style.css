@@ -1163,7 +1163,9 @@ body[data-scene="final"] {
   border-radius: 999px;
   color: #80536f;
   background: rgba(255,255,255,.62);
-  font: 600 .9rem inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
