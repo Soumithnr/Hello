@@ -313,6 +313,7 @@ if (!config) {
   // Door opening and interactive scratch-to-reveal photo.
   const door = document.getElementById("doorButton");
   const photoReveal = document.getElementById("photoReveal");
+  const photoRevealTitle = document.getElementById("photoRevealTitle");
   const scratchCard = document.getElementById("scratchCard");
   const scratchCanvas = document.getElementById("scratchCanvas");
   const scratchHint = document.getElementById("scratchHint");
@@ -322,8 +323,6 @@ if (!config) {
   let scratchReady = false;
   let scratchFinished = false;
   let scratchContext;
-  let scratchWidth = 0;
-  let scratchHeight = 0;
 
   function paintScratchCover() {
     if (!scratchCanvas || !scratchCard) return;
@@ -331,13 +330,10 @@ if (!config) {
     if (!rect.width || !rect.height) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    scratchWidth = rect.width;
-    scratchHeight = rect.height;
     scratchCanvas.width = Math.round(rect.width * dpr);
     scratchCanvas.height = Math.round(rect.height * dpr);
     scratchCanvas.style.width = rect.width + "px";
     scratchCanvas.style.height = rect.height + "px";
-
     scratchContext = scratchCanvas.getContext("2d", { willReadFrequently: true });
     scratchContext.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -351,7 +347,6 @@ if (!config) {
     scratchContext.fillStyle = cover;
     scratchContext.fillRect(0, 0, rect.width, rect.height);
 
-    // Fine metallic flecks make the cover look like a real scratch card.
     for (let i = 0; i < 420; i++) {
       const x = Math.random() * rect.width;
       const y = Math.random() * rect.height;
@@ -365,23 +360,20 @@ if (!config) {
   function scratchAt(event) {
     if (!scratchReady || scratchFinished || !event.isPrimary) return;
     const rect = scratchCanvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
     scratchContext.globalCompositeOperation = "destination-out";
     scratchContext.beginPath();
-    scratchContext.arc(x, y, Math.max(25, Math.min(38, rect.width * .075)), 0, Math.PI * 2);
+    scratchContext.arc(event.clientX - rect.left, event.clientY - rect.top,
+      Math.max(25, Math.min(38, rect.width * .075)), 0, Math.PI * 2);
     scratchContext.fill();
   }
 
   function checkScratchProgress() {
     if (!scratchReady || scratchFinished) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
     let cleared = 0;
     let sampled = 0;
-    const step = 28;
-    for (let y = 3; y < scratchCanvas.height; y += step) {
-      for (let x = 3; x < scratchCanvas.width; x += step) {
+    for (let y = 3; y < scratchCanvas.height; y += 28) {
+      for (let x = 3; x < scratchCanvas.width; x += 28) {
         if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 80) cleared++;
         sampled++;
       }
@@ -398,11 +390,12 @@ if (!config) {
   door.addEventListener("click", () => {
     if (door.classList.contains("open")) return;
     door.classList.add("open");
-    document.getElementById("doorHint").textContent =
-      "A little memory is waiting behind the door…";
+    document.getElementById("doorHint").textContent = "A little memory is waiting behind the door…";
     window.setTimeout(() => {
       photoReveal.classList.remove("hidden");
-      window.setTimeout(paintScratchCover, 80);
+      photoRevealTitle.classList.remove("hidden");
+      scratchHint.classList.remove("hidden");
+      window.setTimeout(paintScratchCover, 100);
     }, 720);
   });
 
@@ -411,14 +404,124 @@ if (!config) {
     scratchCanvas.setPointerCapture(event.pointerId);
     scratchAt(event);
   });
-
   scratchCanvas.addEventListener("pointermove", event => {
     if (scratchFinished || !scratchCanvas.hasPointerCapture(event.pointerId)) return;
     scratchAt(event);
   });
-
   scratchCanvas.addEventListener("pointerup", checkScratchProgress);
   scratchCanvas.addEventListener("pointercancel", checkScratchProgress);
+
+  // Build a touch-friendly 3 x 3 sliding-by-swapping photo puzzle from the newly uploaded image.
+  const puzzleBoard = document.getElementById("puzzleBoard");
+  const puzzleStatus = document.getElementById("puzzleStatus");
+  const afterPuzzle = document.getElementById("afterPuzzle");
+  const puzzleSize = 3;
+  let selectedPuzzleTile = null;
+  let draggedPuzzleTile = null;
+  let puzzlePieces = [];
+
+  function shufflePuzzlePieces() {
+    const pieces = Array.from({ length: puzzleSize * puzzleSize }, (_, index) => index);
+    for (let i = pieces.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
+    }
+    if (pieces.every((piece, index) => piece === index)) {
+      [pieces[0], pieces[1]] = [pieces[1], pieces[0]];
+    }
+    return pieces;
+  }
+
+  function updatePuzzleTile(tile, piece) {
+    tile.dataset.piece = String(piece);
+    const row = Math.floor(piece / puzzleSize);
+    const column = piece % puzzleSize;
+    tile.style.backgroundPosition = `${column * 50}% ${row * 50}%`;
+    tile.setAttribute("aria-label", `Puzzle piece ${piece + 1}`);
+  }
+
+  function checkPuzzleSolved() {
+    const solved = [...puzzleBoard.children].every((tile, index) =>
+      Number(tile.dataset.piece) === index
+    );
+    if (solved) {
+      puzzleStatus.textContent = "You brought every piece together. Just like this memory ♥";
+      puzzleBoard.classList.add("solved");
+      afterPuzzle.classList.remove("hidden");
+    }
+    return solved;
+  }
+
+  function swapPuzzleTiles(first, second) {
+    if (!first || !second || first === second || puzzleBoard.classList.contains("solved")) return;
+    const firstPiece = Number(first.dataset.piece);
+    const secondPiece = Number(second.dataset.piece);
+    updatePuzzleTile(first, secondPiece);
+    updatePuzzleTile(second, firstPiece);
+    first.classList.remove("selected");
+    second.classList.remove("selected");
+    selectedPuzzleTile = null;
+    checkPuzzleSolved();
+  }
+
+  function handlePuzzleTileClick(tile) {
+    if (puzzleBoard.classList.contains("solved")) return;
+    if (!selectedPuzzleTile) {
+      selectedPuzzleTile = tile;
+      tile.classList.add("selected");
+      puzzleStatus.textContent = "Now choose the piece you want to swap it with.";
+      return;
+    }
+    if (selectedPuzzleTile === tile) {
+      tile.classList.remove("selected");
+      selectedPuzzleTile = null;
+      puzzleStatus.textContent = "Tap one piece, then tap another to swap them.";
+      return;
+    }
+    swapPuzzleTiles(selectedPuzzleTile, tile);
+    if (!puzzleBoard.classList.contains("solved")) {
+      puzzleStatus.textContent = "Nice move! Keep arranging the picture.";
+    }
+  }
+
+  function buildPhotoPuzzle() {
+    if (!puzzleBoard || puzzleBoard.dataset.built === "true") return;
+    puzzleBoard.dataset.built = "true";
+    puzzlePieces = shufflePuzzlePieces();
+    puzzlePieces.forEach((piece, index) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "puzzle-tile";
+      tile.draggable = true;
+      tile.style.backgroundImage = 'url("last.jpg")';
+      updatePuzzleTile(tile, piece);
+      tile.addEventListener("click", () => handlePuzzleTileClick(tile));
+      tile.addEventListener("dragstart", event => {
+        draggedPuzzleTile = tile;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(index));
+        tile.classList.add("dragging");
+      });
+      tile.addEventListener("dragend", () => {
+        tile.classList.remove("dragging");
+        draggedPuzzleTile = null;
+      });
+      tile.addEventListener("dragover", event => event.preventDefault());
+      tile.addEventListener("drop", event => {
+        event.preventDefault();
+        if (draggedPuzzleTile && draggedPuzzleTile !== tile) {
+          swapPuzzleTiles(draggedPuzzleTile, tile);
+          puzzleStatus.textContent = "Keep going — the photo is coming together!";
+        }
+      });
+      puzzleBoard.appendChild(tile);
+    });
+    puzzleBoard.addEventListener("touchmove", event => {
+      if (event.target.closest(".puzzle-tile")) event.preventDefault();
+    }, { passive: false });
+  }
+
+  buildPhotoPuzzle();
 
   // Voice note
   const audio = document.getElementById("voiceNote");
