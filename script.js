@@ -94,11 +94,23 @@ if (!config) {
 
   const defs = document.createElementNS(svgNS, "defs");
   defs.innerHTML = `
-    <linearGradient id="treeHeart3D" x1="18%" y1="8%" x2="82%" y2="100%">
-      <stop offset="0%" stop-color="#fff4fa"/>
-      <stop offset="22%" stop-color="#ffb8d2"/>
-      <stop offset="58%" stop-color="#ec6598"/>
-      <stop offset="100%" stop-color="#a92f63"/>
+    <linearGradient id="treeHeartPink" x1="18%" y1="8%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#fff5fa"/>
+      <stop offset="22%" stop-color="#ffc0d7"/>
+      <stop offset="58%" stop-color="#ed6b9d"/>
+      <stop offset="100%" stop-color="#ad3568"/>
+    </linearGradient>
+    <linearGradient id="treeHeartRed" x1="18%" y1="8%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f0"/>
+      <stop offset="22%" stop-color="#ffaaa9"/>
+      <stop offset="58%" stop-color="#ef5368"/>
+      <stop offset="100%" stop-color="#a91f3d"/>
+    </linearGradient>
+    <linearGradient id="treeHeartYellow" x1="18%" y1="8%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#fffde9"/>
+      <stop offset="22%" stop-color="#ffedaa"/>
+      <stop offset="58%" stop-color="#f5c65b"/>
+      <stop offset="100%" stop-color="#b77b24"/>
     </linearGradient>
     <linearGradient id="treeHeartShine" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
@@ -151,8 +163,10 @@ if (!config) {
 
     const heart = document.createElementNS(svgNS, "path");
     heart.setAttribute("class", "tree-heart-face");
+    const heartPalettes = ["treeHeartPink", "treeHeartPink", "treeHeartRed", "treeHeartYellow"];
+    const heartPalette = heartPalettes[Math.floor(Math.random() * heartPalettes.length)];
+    heart.setAttribute("fill", `url(#${heartPalette})`);
     heart.setAttribute("d", "M0 17 C-5 12 -19 2 -19 -8 C-19 -20 -4 -23 0 -11 C4 -23 19 -20 19 -8 C19 2 5 12 0 17Z");
-    heart.setAttribute("fill", "url(#treeHeart3D)");
     heart.setAttribute("filter", "url(#treeHeartShadow)");
 
     const shine = document.createElementNS(svgNS, "path");
