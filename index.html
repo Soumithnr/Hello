@@ -152,24 +152,34 @@
     <section class="scene" id="door" aria-labelledby="doorTitle">
       <p class="eyebrow" data-config="doorEyebrow"></p>
       <h2 id="doorTitle" data-config="doorTitle"></h2>
-      <div class="door-wrap">
-        <button class="door" id="doorButton" type="button" aria-label="Open the door">
-          <span>♥</span><small>Knock knock</small>
-        </button>
+      <div class="door-scene">
+        <div class="photo-reveal hidden" id="photoReveal" aria-label="A hidden photo behind the door">
+          <div class="scratch-card" id="scratchCard">
+            <img src="assets/photos/main.jpg" alt="A special photo" draggable="false">
+            <canvas id="scratchCanvas" aria-label="Rub the silver covering to reveal the photo"></canvas>
+            <span class="scratch-instruction" id="scratchInstruction">Rub here to reveal ♥</span>
+          </div>
+        </div>
+        <div class="door-wrap">
+          <button class="door" id="doorButton" type="button" aria-label="Open the door">
+            <span>♥</span><small>Knock knock</small>
+          </button>
+        </div>
       </div>
       <p class="muted" id="doorHint">Tap to open the door</p>
+      <p class="photo-reveal-title hidden" id="photoRevealTitle">A picture I want you to uncover ♥</p>
+      <p class="scratch-hint hidden" id="scratchHint">Use your finger or mouse to gently scratch away the cover.</p>
+      <button class="primary hidden" id="afterDoor" data-next="puzzle">Continue to your next surprise <span>→</span></button>
+    </section>
 
-      <div class="photo-reveal hidden" id="photoReveal">
-        <p class="photo-reveal-title">A picture I want you to uncover ♥</p>
-        <div class="scratch-card" id="scratchCard">
-          <img src="assets/photos/main.jpg" alt="A special photo" draggable="false">
-          <canvas id="scratchCanvas" aria-label="Rub the silver covering to reveal the photo"></canvas>
-          <span class="scratch-instruction" id="scratchInstruction">Rub here to reveal ♥</span>
-        </div>
-        <p class="scratch-hint" id="scratchHint">Use your finger or mouse to gently scratch away the cover.</p>
-      </div>
-
-      <button class="primary hidden" id="afterDoor" data-next="voice">Almost there <span>→</span></button>
+    <section class="scene" id="puzzle" aria-labelledby="puzzleTitle">
+      <p class="eyebrow">A little memory challenge</p>
+      <h2 id="puzzleTitle">Can you put us back together? ♥</h2>
+      <p class="muted">Drag the pieces into the right places to reveal the picture.</p>
+      <div class="puzzle-board" id="puzzleBoard" aria-label="A shuffled nine-piece photo puzzle"></div>
+      <p class="puzzle-status" id="puzzleStatus" aria-live="polite">A little patience, and our picture will come together.</p>
+      <button class="primary hidden" id="afterPuzzle" data-next="voice">You did it! Continue <span>→</span></button>
+    </section>
     </section>
 
     <section class="scene" id="voice" aria-labelledby="voiceTitle">
