@@ -16,11 +16,57 @@
 
   <main id="app">
     <section class="scene active" id="welcome" aria-labelledby="welcomeTitle">
-      <div class="arrow-heart-stage" id="arrowHeartStage">
-  <div class="target-heart" id="targetHeart">♥</div>
-  <div class="flying-arrow" id="flyingArrow">➳</div>
-  <div class="hit-spark" id="hitSpark">✦</div>
-</div>
+      <div class="arrow-heart-stage" id="arrowHeartStage" role="img" aria-label="A glowing heart is struck by a flying arrow">
+        <svg class="arrow-art" viewBox="0 0 520 300" aria-hidden="true">
+          <defs>
+            <radialGradient id="heartFill" cx="38%" cy="28%" r="72%">
+              <stop offset="0" stop-color="#fff8fb"/>
+              <stop offset=".28" stop-color="#ffb9cf"/>
+              <stop offset=".72" stop-color="#e65f8b"/>
+              <stop offset="1" stop-color="#a92f60"/>
+            </radialGradient>
+            <linearGradient id="heartShine" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#fff" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="heartGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="11" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="arrowGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse class="heart-aura" cx="334" cy="137" rx="116" ry="108"/>
+          <g class="heart-group" id="targetHeart">
+            <path class="heart-shape" d="M334 232 C306 207 241 162 241 111 C241 66 296 48 334 91 C372 48 427 66 427 111 C427 162 362 207 334 232Z"/>
+            <path class="heart-glint" d="M267 105 C272 77 306 69 326 91 C303 81 283 92 276 115Z"/>
+            <path class="heart-glint small" d="M386 91 C400 89 410 99 411 112 C403 103 396 99 386 99Z"/>
+          </g>
+          <g class="bow-group">
+            <path class="bow-string" d="M72 218 Q46 173 69 142 Q91 173 72 218Z"/>
+            <path class="bow-string" d="M72 218 Q98 173 75 142"/>
+            <path class="bow-knot" d="M65 180 Q72 171 80 180 Q72 190 65 180Z"/>
+            <path class="bow-tail" d="M72 184 Q52 207 45 231 M75 184 Q91 205 102 222"/>
+            <path class="bow-tail-line" d="M45 231 L58 224 M102 222 L91 215"/>
+          </g>
+          <g class="arrow-group" id="flyingArrow" filter="url(#arrowGlow)">
+            <path class="arrow-trail" d="M0 0 L177 -72"/>
+            <path class="arrow-shaft" d="M0 0 L177 -72"/>
+            <path class="arrow-head" d="M177 -72 L154 -72 L169 -54Z"/>
+            <path class="arrow-feather" d="M22 -9 L2 -25 L10 -5Z"/>
+            <path class="arrow-feather second" d="M34 -14 L21 -34 L18 -8Z"/>
+          </g>
+          <g class="impact-particles">
+            <text x="332" y="54">♥</text><text x="435" y="112">♥</text>
+            <text x="394" y="220">♥</text><text x="265" y="222">♥</text>
+            <text x="226" y="125">✦</text><text x="452" y="171">✧</text>
+            <circle cx="334" cy="137" r="4"/><circle cx="334" cy="137" r="3"/>
+          </g>
+          <path class="impact-flash" d="M334 88 L342 124 L378 137 L342 149 L334 186 L322 149 L286 137 L322 124Z"/>
+        </svg>
+      </div>
       <p class="eyebrow" data-config="welcomeEyebrow"></p>
       <h1 id="welcomeTitle">
         <span data-config="welcomeTitleLine1"></span><br>
