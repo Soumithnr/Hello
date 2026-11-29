@@ -319,7 +319,9 @@ if (!config) {
   const scratchHint = document.getElementById("scratchHint");
   const scratchInstruction = document.getElementById("scratchInstruction");
   const afterDoor = document.getElementById("afterDoor");
+  const scratchRevealFallback = document.getElementById("scratchRevealFallback");
 
+  let activeScratchPointer = null;
   let scratchReady = false;
   let scratchFinished = false;
   let scratchContext = null;
@@ -406,6 +408,7 @@ if (!config) {
     scratchCanvas.classList.add("revealed");
     scratchInstruction.classList.add("hidden");
     scratchHint.textContent = "You found it ♥";
+    scratchRevealFallback.classList.add("hidden");
     afterDoor.classList.remove("hidden");
     afterDoor.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -424,24 +427,38 @@ if (!config) {
       photoReveal.classList.remove("hidden");
       photoRevealTitle.classList.remove("hidden");
       scratchHint.classList.remove("hidden");
-      window.setTimeout(paintScratchCover, 100);
+      scratchRevealFallback.classList.remove("hidden");
+      window.setTimeout(paintScratchCover, 180);
     }, 720);
   });
 
   scratchCanvas.addEventListener("pointerdown", event => {
-    if (scratchFinished) return;
-    if (scratchCanvas.setPointerCapture) scratchCanvas.setPointerCapture(event.pointerId);
+    if (scratchFinished || !scratchReady) return;
+    event.preventDefault();
+    activeScratchPointer = event.pointerId;
+    try {
+      if (scratchCanvas.setPointerCapture) scratchCanvas.setPointerCapture(event.pointerId);
+    } catch (error) {
+      // Continue drawing even on browsers that do not support pointer capture.
+    }
     scratchAt(event);
   });
   scratchCanvas.addEventListener("pointermove", event => {
-    if (scratchFinished) return;
-    if (scratchCanvas.hasPointerCapture && !scratchCanvas.hasPointerCapture(event.pointerId)) return;
+    if (scratchFinished || activeScratchPointer !== event.pointerId) return;
+    event.preventDefault();
     scratchAt(event);
-    checkScratchProgress();
   });
-  scratchCanvas.addEventListener("pointerup", checkScratchProgress);
-  scratchCanvas.addEventListener("pointercancel", checkScratchProgress);
-  scratchCanvas.addEventListener("lostpointercapture", checkScratchProgress);
+  function endScratchPointer(event) {
+    if (activeScratchPointer !== null && event.pointerId !== activeScratchPointer) return;
+    activeScratchPointer = null;
+    checkScratchProgress();
+  }
+  scratchCanvas.addEventListener("pointerup", endScratchPointer);
+  scratchCanvas.addEventListener("pointercancel", endScratchPointer);
+  scratchCanvas.addEventListener("lostpointercapture", endScratchPointer);
+
+  // A simple accessible fallback guarantees the photo can always be revealed.
+  scratchRevealFallback.addEventListener("click", finishScratchReveal);
 
   // Build a touch-friendly 3 x 3 sliding-by-swapping photo puzzle from the newly uploaded image.
   const puzzleBoard = document.getElementById("puzzleBoard");
