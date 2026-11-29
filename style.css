@@ -692,3 +692,23 @@ footer {
   .gift-lid { transition-duration: .01ms; }
   .gift-box.open .gift-sparkle { animation-duration: .01ms; }
 }
+
+/* Little hearts bloom across the tree canopy, one after another. */
+#blossoms .tree-love-symbol {
+  opacity: 0;
+  font-family: Georgia, serif;
+  filter: drop-shadow(0 1px 3px rgba(190, 65, 105, .28));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: treeHeartBloom 3.2s ease-in-out infinite;
+}
+@keyframes treeHeartBloom {
+  0% { opacity: 0; transform: scale(.05) rotate(-18deg); }
+  18% { opacity: 1; transform: scale(1.35) rotate(8deg); }
+  30%, 72% { opacity: 1; transform: scale(1) rotate(0); }
+  86% { opacity: .9; transform: scale(1.12) rotate(-4deg); }
+  100% { opacity: 0; transform: scale(.05) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #blossoms .tree-love-symbol { animation: none !important; opacity: 1; transform: none; }
+}
