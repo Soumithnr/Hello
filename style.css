@@ -301,3 +301,101 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.arrow-heart-stage {
+  position: relative;
+  width: 280px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+}
+
+.target-heart {
+  font-size: 75px;
+  color: #ec83a2;
+  opacity: 0;
+  transform: scale(.3);
+  filter: drop-shadow(0 0 15px #f5a9c0);
+  animation: heartAppear .8s ease forwards;
+}
+
+.flying-arrow {
+  position: absolute;
+  left: -45px;
+  top: 48px;
+  font-size: 55px;
+  color: #a75b70;
+  opacity: 0;
+  transform: rotate(-12deg);
+  z-index: 3;
+}
+
+.arrow-heart-stage.shoot .flying-arrow {
+  animation: arrowShoot .85s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+.arrow-heart-stage.shoot .target-heart {
+  animation: heartAppear .8s ease forwards,
+             heartImpact .65s ease 1.05s;
+}
+
+.hit-spark {
+  position: absolute;
+  font-size: 45px;
+  color: #f2b84b;
+  opacity: 0;
+}
+
+.arrow-heart-stage.shoot .hit-spark {
+  animation: sparkBurst .7s ease 1.05s forwards;
+}
+
+@keyframes heartAppear {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes arrowShoot {
+  0% {
+    left: -45px;
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  100% {
+    left: 112px;
+    opacity: 0;
+  }
+}
+
+@keyframes heartImpact {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.5); }
+  65% { transform: scale(.85); }
+  100% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 35px #e77b9d);
+  }
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 1;
+    transform: scale(.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-arrow, .target-heart, .hit-spark {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
