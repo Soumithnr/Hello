@@ -138,30 +138,48 @@ button { font: inherit; cursor: pointer; }
 .tree-wrap svg { width: 100%; height: auto; overflow: visible; }
 #blossoms circle { transform-box: fill-box; transform-origin: center; animation: bloom 1.8s ease-in-out infinite alternate; }
 @keyframes bloom { from { opacity: .65; transform: scale(.8); } to { opacity: 1; transform: scale(1.12); } }
+/* Continuous rose rain, contained within the roses scene */
+#roses {
+  position: relative;
+  isolation: isolate;
+}
+#roses > :not(.rose-field) {
+  position: relative;
+  z-index: 1;
+}
 .rose-field {
-  width: min(100%, 620px);
-  min-height: 210px;
-  margin: 18px auto 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 .rose {
-  display: inline-block;
-  color: #c95e7c;
-  font-size: clamp(1.4rem, 4vw, 2.6rem);
-  animation: roseFall 2.8s ease-in-out infinite;
-  filter: drop-shadow(0 5px 5px rgba(160,70,95,.12));
+  position: absolute;
+  top: -58px;
+  display: block;
+  line-height: 1;
+  font-size: clamp(1.2rem, 3.2vw, 2rem);
+  opacity: .82;
+  filter: drop-shadow(0 4px 5px rgba(160,45,75,.2));
+  will-change: transform;
+  animation-name: roseRain;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
-.rose:nth-child(3n) { color: #e18da3; animation-delay: -.9s; }
-.rose:nth-child(3n + 1) { animation-delay: -1.7s; }
-@keyframes roseFall {
-  0% { transform: translateY(-18px) rotate(-20deg); opacity: .25; }
-  45% { opacity: 1; }
-  100% { transform: translateY(12px) rotate(20deg); opacity: .85; }
+.rose:nth-child(3n) { filter: drop-shadow(0 4px 6px rgba(190,55,90,.28)); }
+@keyframes roseRain {
+  0% { transform: translate3d(0, -10px, 0) rotate(-28deg); opacity: 0; }
+  8% { opacity: .88; }
+  88% { opacity: .82; }
+  100% { transform: translate3d(42px, calc(560px + 100vh), 0) rotate(330deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rose { animation: none !important; opacity: .75; }
 }
 .gallery {
   width: 100%;
