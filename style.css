@@ -457,11 +457,12 @@ footer {
 @keyframes heartPulse { 0%,100% { transform: scale(1); } 12% { transform: scale(1.055); } 25% { transform: scale(1); } 38% { transform: scale(1.035); } }
 @keyframes bowReveal { to { opacity: 1; transform: translate(0,0) rotate(0); } }
 @keyframes arrowLaunch {
-  0% { opacity: 0; transform: translate(78px,220px) rotate(-22deg) scale(.78); }
+  /* Arrow tip travels from the bow directly to the centre of the heart. */
+  0% { opacity: 0; transform: translate(78px,220px) scale(.78); }
   12% { opacity: 1; }
-  72% { opacity: 1; transform: translate(225px,164px) rotate(-22deg) scale(1.02); }
-  88% { opacity: 1; transform: translate(245px,158px) rotate(-22deg) scale(1.08); }
-  100% { opacity: 0; transform: translate(260px,160px) rotate(-22deg) scale(.88); }
+  72% { opacity: 1; transform: translate(150px,198px) scale(1.02); }
+  88% { opacity: 1; transform: translate(184px,186px) scale(1.08); }
+  100% { opacity: 0; transform: translate(184px,186px) scale(.88); }
 }
 @keyframes heartImpact {
   0% { transform: scale(1); }
