@@ -4,8 +4,8 @@
   captions, messages, and audio.
 */
 window.SURPRISE_CONFIG = {
-  senderName: "YOUR NAME",
-  receiverName: "HER NAME",
+  senderName: "Venkatesh",
+  receiverName: "Madhu 👑",
   pageTitle: "A Little Surprise for You",
 
   welcomeEyebrow: "A little something for someone special",
