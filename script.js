@@ -358,32 +358,43 @@ if (!config) {
   }
 
   function scratchAt(event) {
-    if (!scratchReady || scratchFinished || !event.isPrimary) return;
+    if (!scratchReady || scratchFinished) return;
     const rect = scratchCanvas.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
     scratchContext.globalCompositeOperation = "destination-out";
     scratchContext.beginPath();
-    scratchContext.arc(event.clientX - rect.left, event.clientY - rect.top,
-      Math.max(25, Math.min(38, rect.width * .075)), 0, Math.PI * 2);
+    scratchContext.arc(x, y, Math.max(28, Math.min(42, rect.width * .09)), 0, Math.PI * 2);
     scratchContext.fill();
+  }
+
+  function finishScratchReveal() {
+    if (scratchFinished) return;
+    scratchFinished = true;
+    scratchCanvas.classList.add("revealed");
+    scratchInstruction.classList.add("hidden");
+    scratchHint.textContent = "You found it ♥";
+    afterDoor.classList.remove("hidden");
+    afterDoor.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function checkScratchProgress() {
     if (!scratchReady || scratchFinished) return;
-    const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-    let cleared = 0;
-    let sampled = 0;
-    for (let y = 3; y < scratchCanvas.height; y += 28) {
-      for (let x = 3; x < scratchCanvas.width; x += 28) {
-        if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 80) cleared++;
-        sampled++;
+    try {
+      const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      let sampled = 0;
+      // Sample more densely so short strokes and high-DPI screens are counted reliably.
+      for (let y = 4; y < scratchCanvas.height; y += 12) {
+        for (let x = 4; x < scratchCanvas.width; x += 12) {
+          if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 80) cleared++;
+          sampled++;
+        }
       }
-    }
-    if (cleared / sampled >= .48) {
-      scratchFinished = true;
-      scratchCanvas.classList.add("revealed");
-      scratchInstruction.classList.add("hidden");
-      scratchHint.textContent = "You found it ♥";
-      afterDoor.classList.remove("hidden");
+      if (sampled && cleared / sampled >= .28) finishScratchReveal();
+    } catch (error) {
+      console.warn("Could not measure scratch progress; enabling the continue button as a fallback.", error);
+      finishScratchReveal();
     }
   }
 
@@ -401,15 +412,18 @@ if (!config) {
 
   scratchCanvas.addEventListener("pointerdown", event => {
     if (scratchFinished) return;
-    scratchCanvas.setPointerCapture(event.pointerId);
+    if (scratchCanvas.setPointerCapture) scratchCanvas.setPointerCapture(event.pointerId);
     scratchAt(event);
   });
   scratchCanvas.addEventListener("pointermove", event => {
-    if (scratchFinished || !scratchCanvas.hasPointerCapture(event.pointerId)) return;
+    if (scratchFinished) return;
+    if (scratchCanvas.hasPointerCapture && !scratchCanvas.hasPointerCapture(event.pointerId)) return;
     scratchAt(event);
+    checkScratchProgress();
   });
   scratchCanvas.addEventListener("pointerup", checkScratchProgress);
   scratchCanvas.addEventListener("pointercancel", checkScratchProgress);
+  scratchCanvas.addEventListener("lostpointercapture", checkScratchProgress);
 
   // Build a touch-friendly 3 x 3 sliding-by-swapping photo puzzle from the newly uploaded image.
   const puzzleBoard = document.getElementById("puzzleBoard");
