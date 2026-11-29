@@ -45,6 +45,7 @@ if (!config) {
     });
 
     if (id === "welcome") playOpeningAnimation();
+    if (id === "tree") playTreeGrowthAnimation();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -91,6 +92,16 @@ if (!config) {
   // Build a full, dimensional heart-leaf canopy that follows every branch.
   const svgNS = "http://www.w3.org/2000/svg";
   const blossoms = document.getElementById("blossoms");
+
+  const treeArt = document.getElementById("treeArt");
+
+  function playTreeGrowthAnimation() {
+    if (!treeArt) return;
+    treeArt.classList.remove("grow");
+    void treeArt.getBoundingClientRect();
+    treeArt.classList.add("grow");
+  }
+
 
   const defs = document.createElementNS(svgNS, "defs");
   defs.innerHTML = `
@@ -181,7 +192,18 @@ if (!config) {
     ridge.setAttribute("stroke-opacity", ".18");
     ridge.setAttribute("stroke-width", "1.2");
 
-    group.append(heart, shine, ridge);
+    const heartArt = document.createElementNS(svgNS, "g");
+    heartArt.setAttribute("class", "tree-heart-art");
+    heartArt.append(heart, shine, ridge);
+    group.appendChild(heartArt);
+
+    // A small portion of the heart-leaves detach and gently fall after the canopy blooms.
+    if (Math.random() < 0.065) {
+      group.classList.add("falling-heart");
+      group.style.setProperty("--fall-delay", `${4.1 + Math.random() * 2.4}s`);
+      group.style.setProperty("--fall-duration", `${2.6 + Math.random() * 1.5}s`);
+    }
+    group.style.setProperty("--bloom-delay", `${1.65 + Math.random() * 2.35}s`);
     blossoms.appendChild(group);
     placedHearts++;
   }
