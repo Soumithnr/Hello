@@ -112,6 +112,28 @@ if (!config) {
     blossoms.appendChild(flower);
   }
 
+  // Add little love symbols throughout the tree canopy, appearing one by one.
+  const treeHeartPositions = [
+    [145, 91], [181, 73], [220, 78], [258, 91], [291, 119],
+    [278, 154], [247, 181], [211, 198], [174, 185], [139, 160],
+    [119, 127], [164, 126], [205, 111], [247, 132], [185, 154],
+    [225, 164], [154, 145], [270, 178], [196, 88], [300, 145]
+  ];
+
+  treeHeartPositions.forEach(([x, y], index) => {
+    const heart = document.createElementNS(svgNS, "text");
+    heart.setAttribute("x", x);
+    heart.setAttribute("y", y);
+    heart.setAttribute("text-anchor", "middle");
+    heart.setAttribute("dominant-baseline", "central");
+    heart.setAttribute("class", "tree-love-symbol");
+    heart.textContent = "♥";
+    heart.style.fontSize = `${12 + (index % 4) * 2}px`;
+    heart.style.fill = ["#e65f8b", "#f28aaa", "#bd647d", "#ffb5ca"][index % 4];
+    heart.style.animationDelay = `${index * 0.16}s`;
+    blossoms.appendChild(heart);
+  });
+
   // Create a continuous rain of romantic red and pink roses
   const roseField = document.getElementById("roseField");
   const roseSymbols = ["🌹", "🌹", "🌸", "🥀"];
