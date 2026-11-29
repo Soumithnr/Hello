@@ -211,19 +211,20 @@ if (!config) {
     placedHearts++;
   }
 
-  // Create a continuous rain of romantic red and pink roses
+  // Create a much fuller, continuous rain of clearly visible rose blooms.
   const roseField = document.getElementById("roseField");
-  const roseSymbols = ["🌹", "🌹", "🌸", "🥀"];
+  const roseSymbols = ["🌹", "🌹", "🌹", "🌷"];
 
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 110; i++) {
     const rose = document.createElement("span");
 
     rose.className = "rose";
     rose.textContent = roseSymbols[i % roseSymbols.length];
     rose.style.left = `${Math.random() * 100}%`;
-    rose.style.animationDuration = `${5.5 + Math.random() * 5.5}s`;
-    rose.style.animationDelay = `${-Math.random() * 11}s`;
-    rose.style.fontSize = `${1.15 + Math.random() * 1.15}rem`;
+    rose.style.animationDuration = `${6.5 + Math.random() * 4.5}s`;
+    rose.style.animationDelay = `${-Math.random() * 12}s`;
+    rose.style.fontSize = `${1.45 + Math.random() * 1.35}rem`;
+    rose.style.setProperty("--sway", `${-24 + Math.random() * 48}px`);
 
     roseField.appendChild(rose);
   }
