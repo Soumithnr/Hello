@@ -160,23 +160,23 @@ button { font: inherit; cursor: pointer; }
 }
 .rose {
   position: absolute;
-  top: -58px;
+  top: -76px;
   display: block;
-  line-height: 1;
-  font-size: clamp(1.2rem, 3.2vw, 2rem);
-  opacity: .82;
-  filter: drop-shadow(0 4px 5px rgba(160,45,75,.2));
+  line-height: .88;
+  font-size: clamp(1.5rem, 3.8vw, 2.5rem);
+  opacity: .94;
+  filter: drop-shadow(0 4px 6px rgba(160,45,75,.24));
   will-change: transform;
   animation-name: roseRain;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-.rose:nth-child(3n) { filter: drop-shadow(0 4px 6px rgba(190,55,90,.28)); }
+.rose:nth-child(3n) { filter: drop-shadow(0 5px 7px rgba(190,55,90,.32)); }
 @keyframes roseRain {
-  0% { transform: translate3d(0, -10px, 0) rotate(-28deg); opacity: 0; }
-  8% { opacity: .88; }
-  88% { opacity: .82; }
-  100% { transform: translate3d(42px, calc(560px + 100vh), 0) rotate(330deg); opacity: 0; }
+  0% { transform: translate3d(0, -12px, 0) rotate(-12deg); opacity: 0; }
+  7% { opacity: .96; }
+  88% { opacity: .9; }
+  100% { transform: translate3d(var(--sway, 24px), calc(560px + 100vh), 0) rotate(22deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rose { animation: none !important; opacity: .75; }
