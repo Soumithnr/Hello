@@ -1,4 +1,17 @@
+// Opening arrow animation
+const arrowStage = document.getElementById("arrowHeartStage");
 
+function playOpeningAnimation() {
+  arrowStage.classList.remove("shoot");
+
+  void arrowStage.offsetWidth;
+
+  setTimeout(() => {
+    arrowStage.classList.add("shoot");
+  }, 1000);
+}
+
+playOpeningAnimation();
 const config = window.SURPRISE_CONFIG;
 
 if (!config) {
