@@ -31,11 +31,16 @@ window.SURPRISE_CONFIG = {
     Example: src: "assets/photos/our-first-photo.jpg"
   */
   photos: [
-    { src: "assets/photos/photo1.jpg", caption: "One of my favourite moments", alt: "Memory photo 1" },
-    { src: "assets/photos/photo2.jpg", caption: "A day to remember", alt: "Memory photo 2" },
-    { src: "assets/photos/photo3.jpg", caption: "Always worth a smile", alt: "Memory photo 3" },
-    { src: "assets/photos/photo4.jpg", caption: "More memories to come", alt: "Memory photo 4" }
+    { src: "assets/photos/10697.jpg", caption: "One of my favourite moments with you ♥", alt: "Together outside a beautiful temple", layout: "feature" },
+    { src: "assets/photos/10702.jpg", caption: "Lovely moments, always", alt: "Together beside the ocean" },
+    { src: "assets/photos/10713.jpg", caption: "Every little adventure becomes a memory", alt: "Together on a scenic nature trip" },
+    { src: "assets/photos/10711.jpg", caption: "The little things mean the most", alt: "Holding hands" }
   ],
+  galleryVideo: {
+    src: "assets/photos/Video-49709.mp4",
+    poster: "assets/photos/10697.jpg",
+    caption: "A little memory in motion ♥"
+  },
 
   letterEyebrow: "A few words from my heart",
   letterTitle: "A letter for you",
