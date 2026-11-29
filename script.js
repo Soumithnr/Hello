@@ -322,19 +322,32 @@ if (!config) {
 
   let scratchReady = false;
   let scratchFinished = false;
-  let scratchContext;
+  let scratchContext = null;
+  const scratchGridColumns = 12;
+  const scratchGridRows = 18;
+  let scratchedCells = new Uint8Array(scratchGridColumns * scratchGridRows);
+  let scratchPaintAttempts = 0;
 
   function paintScratchCover() {
-    if (!scratchCanvas || !scratchCard) return;
+    if (!scratchCanvas || !scratchCard || scratchFinished) return;
     const rect = scratchCard.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    // Wait for the newly revealed card to receive its final layout dimensions.
+    if (!rect.width || !rect.height) {
+      if (scratchPaintAttempts++ < 20) window.setTimeout(paintScratchCover, 80);
+      return;
+    }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     scratchCanvas.width = Math.round(rect.width * dpr);
     scratchCanvas.height = Math.round(rect.height * dpr);
     scratchCanvas.style.width = rect.width + "px";
     scratchCanvas.style.height = rect.height + "px";
-    scratchContext = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    scratchCanvas.style.pointerEvents = "auto";
+    scratchContext = scratchCanvas.getContext("2d");
+    if (!scratchContext) {
+      finishScratchReveal();
+      return;
+    }
     scratchContext.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const cover = scratchContext.createLinearGradient(0, 0, rect.width, rect.height);
@@ -354,6 +367,7 @@ if (!config) {
       scratchContext.fillRect(x, y, 1.2, 1.2);
     }
     scratchContext.globalCompositeOperation = "destination-out";
+    scratchedCells = new Uint8Array(scratchGridColumns * scratchGridRows);
     scratchReady = true;
   }
 
@@ -362,10 +376,28 @@ if (!config) {
     const rect = scratchCanvas.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
     const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+    const radius = Math.max(28, Math.min(42, rect.width * .09));
+
+    // Remove the silver cover visually.
     scratchContext.globalCompositeOperation = "destination-out";
     scratchContext.beginPath();
-    scratchContext.arc(x, y, Math.max(28, Math.min(42, rect.width * .09)), 0, Math.PI * 2);
+    scratchContext.arc(x, y, radius, 0, Math.PI * 2);
     scratchContext.fill();
+
+    // Track touched grid cells independently of canvas pixel readback. This is
+    // reliable across browsers, device-pixel ratios and touch screens.
+    const cellWidth = rect.width / scratchGridColumns;
+    const cellHeight = rect.height / scratchGridRows;
+    for (let row = 0; row < scratchGridRows; row++) {
+      for (let column = 0; column < scratchGridColumns; column++) {
+        const centerX = (column + .5) * cellWidth;
+        const centerY = (row + .5) * cellHeight;
+        if (Math.hypot(centerX - x, centerY - y) <= radius + Math.max(cellWidth, cellHeight) * .45) {
+          scratchedCells[row * scratchGridColumns + column] = 1;
+        }
+      }
+    }
+    checkScratchProgress();
   }
 
   function finishScratchReveal() {
@@ -380,22 +412,8 @@ if (!config) {
 
   function checkScratchProgress() {
     if (!scratchReady || scratchFinished) return;
-    try {
-      const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-      let cleared = 0;
-      let sampled = 0;
-      // Sample more densely so short strokes and high-DPI screens are counted reliably.
-      for (let y = 4; y < scratchCanvas.height; y += 12) {
-        for (let x = 4; x < scratchCanvas.width; x += 12) {
-          if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 80) cleared++;
-          sampled++;
-        }
-      }
-      if (sampled && cleared / sampled >= .28) finishScratchReveal();
-    } catch (error) {
-      console.warn("Could not measure scratch progress; enabling the continue button as a fallback.", error);
-      finishScratchReveal();
-    }
+    const clearedCells = scratchedCells.reduce((total, value) => total + value, 0);
+    if (clearedCells / scratchedCells.length >= .24) finishScratchReveal();
   }
 
   door.addEventListener("click", () => {
