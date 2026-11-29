@@ -48,9 +48,10 @@ if (!config) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Try to start the background song immediately when the page loads.
-  // Some browsers block audible autoplay; in that case retry on the first user gesture.
+  // Attempt autoplay on load. Browsers may block audible autoplay until a deliberate tap.
   const backgroundMusic = document.getElementById("backgroundMusic");
+  const musicWelcome = document.getElementById("musicWelcome");
+  const enterSurprise = document.getElementById("enterSurprise");
   let musicStarted = false;
 
   async function startBackgroundMusic() {
@@ -59,20 +60,19 @@ if (!config) {
     try {
       await backgroundMusic.play();
       musicStarted = true;
-      document.removeEventListener("pointerdown", retryMusicOnGesture);
-      document.removeEventListener("keydown", retryMusicOnGesture);
     } catch (error) {
-      // Audible autoplay was blocked by the browser. A first tap/click/key press will retry.
+      // The browser blocks sound until the visitor presses the welcome button.
     }
   }
 
-  function retryMusicOnGesture() {
-    startBackgroundMusic();
-  }
-
+  // This deliberate welcome action is the reliable browser-approved way to begin the song.
   startBackgroundMusic();
-  document.addEventListener("pointerdown", retryMusicOnGesture);
-  document.addEventListener("keydown", retryMusicOnGesture);
+
+  enterSurprise.addEventListener("click", async () => {
+    await startBackgroundMusic();
+    musicWelcome.classList.add("dismissed");
+    window.setTimeout(() => musicWelcome.classList.add("hidden"), 750);
+  });
 
   document.querySelectorAll("[data-next]").forEach(button => {
     button.addEventListener("click", () => {
