@@ -134,7 +134,7 @@ button { font: inherit; cursor: pointer; }
 .primary:focus-visible, .outline:focus-visible, .envelope:focus-visible, .door:focus-visible {
   outline: 3px solid #8f4058; outline-offset: 4px;
 }
-.tree-wrap { width: min(100%, 420px); margin: 14px auto 0; }
+.tree-wrap { width: min(100%, 480px); margin: 14px auto 0; }
 .tree-wrap svg { width: 100%; height: auto; overflow: visible; }
 #blossoms circle { transform-box: fill-box; transform-origin: center; animation: bloom 1.8s ease-in-out infinite alternate; }
 @keyframes bloom { from { opacity: .65; transform: scale(.8); } to { opacity: 1; transform: scale(1.12); } }
